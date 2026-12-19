@@ -10,8 +10,8 @@ from ray.experimental.sandbox.exceptions import SandboxCreationError
 
 def get_spec(resource_name: str) -> Optional[cdi_lib.CDISpec]:
     """Generate the CDI spec for the accelerator currently resolved for
-    `resource_name` (e.g. "GPU" -> whichever of NVIDIA/AMD/Apple/Metax is
-    on this node).
+    `resource_name` (e.g. "GPU" -> whichever of NVIDIA/AMD/Apple/Metax/Iluvatar
+    is on this node).
 
     Args:
         resource_name: The Ray resource name to resolve an accelerator
