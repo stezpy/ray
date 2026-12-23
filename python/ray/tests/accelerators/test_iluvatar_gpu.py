@@ -6,8 +6,10 @@ from unittest.mock import Mock, patch
 import pytest
 
 import ray
-from ray._private.accelerators import IluvatarGPUAcceleratorManager as Accelerator
-from ray._private.accelerators import iluvatar_gpu
+from ray._private.accelerators import (
+    IluvatarGPUAcceleratorManager as Accelerator,
+    iluvatar_gpu,
+)
 from ray._private.test_utils import mock_accelerator_detection
 
 
@@ -40,12 +42,13 @@ def reset_ixml_cache(monkeypatch):
 
 def test_visible_iluvatar_gpu_ids(monkeypatch, shutdown_only):
     monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "0,1,2")
-    with mock_accelerator_detection(
-        Accelerator, num_accelerators=4
-    ), patch.object(
-        Accelerator,
-        "get_current_node_accelerator_type",
-        return_value=None,
+    with (
+        mock_accelerator_detection(Accelerator, num_accelerators=4),
+        patch.object(
+            Accelerator,
+            "get_current_node_accelerator_type",
+            return_value=None,
+        ),
     ):
         ray.init()
         assert ray.available_resources()["GPU"] == 3
